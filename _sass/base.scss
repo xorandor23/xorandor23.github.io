@@ -50,14 +50,9 @@ h1.site-title {
 }
 
 .nav-container a {
-    text-decoration: none;
     color: #333;
     margin: 0 15px;
     font-size: 18px;
-}
-
-.nav-container a:hover {
-    color: #000;
 }
 
 /* =========================================
@@ -83,7 +78,7 @@ h1.site-title {
     font-size: 18px;
     color: #222;
     margin-bottom: 15px;
-    text-align: left;
+    text-align: justify;
 }
 
 .bold-text {
@@ -118,8 +113,13 @@ h1.site-title {
 .post-content h1 {
     font-size: 32px;
     font-weight: 400;
-    margin: 45px 0 20px 0;
     color: #000;
+}
+
+.post-content a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .post-content h2 {
