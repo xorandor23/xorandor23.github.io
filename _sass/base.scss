@@ -264,6 +264,10 @@ footer {
     margin-bottom: 40px;
 }
 
+code.highlighter-rouge {
+    background: var(--code-bg);    /* Memberi warna background kode */
+}
+
 /* Container utama untuk code block di Jekyll */
 div.highlighter-rouge, .highlight {
     background: var(--code-bg);    /* Memberi warna background kode */
