@@ -387,43 +387,6 @@ code.highlighter-rouge {
 }
 
 /* =========================================
-12. PENYEMPURNAAN MODE GELAP
-    Tempel di PALING BAWAH file CSS Anda
-   ========================================= */
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;          /* scrollbar ikut gelap */
-        --text-subtle: #b4b4bd;
-        --border-color: #52525b;
-        --code-bg: #1c1f26;
-    }
-
-    /* Kotak kode punya tepi yang jelas */
-    div.highlighter-rouge { border: 1px solid var(--border-color); }
-
-    /* Kode inline diberi warna aksen */
-    code.highlighter-rouge { color: #9ae6b4; }
-
-    /* Warna sintaks (aktif jika blok kode diberi bahasa, mis. ```bash) */
-    .highlight .c, .highlight .c1, .highlight .cm { color: #8b949e; }
-    .highlight .k, .highlight .kd, .highlight .o  { color: #ff7b72; }
-    .highlight .s, .highlight .s1, .highlight .s2 { color: #a5d6ff; }
-    .highlight .nb, .highlight .nf                { color: #d2a8ff; }
-    .highlight .m, .highlight .mi                 { color: #79c0ff; }
-    .highlight .nv                                { color: #ffa657; }
-
-    /* Link */
-    .post-content a:visited { color: #c4b5fd; }
-    .post-content a:hover   { color: #dbeafe; }
-
-    /* Screenshot putih tidak terlalu menyilaukan */
-    .post-content img        { filter: brightness(0.88); }
-    .post-content img:hover  { filter: none; }
-
-    ::selection { background: #1d4ed8; color: #ffffff; }
-}
-
-/* =========================================
     TEMA GELAP + TOMBOL GANTI TEMA
     Tempel di PALING BAWAH file CSS Anda
    ========================================= */
