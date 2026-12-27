@@ -17,22 +17,6 @@
     --link-color: #1a1a1a;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-color: #121212;
-        --text-color: #e4e4e7;
-        --heading-color: #ffffff;
-        --title-color: #f4f4f5;
-        --text-muted: #d4d4d8;
-        --text-subtle: #a1a1aa;
-        --date-secondary: #9ca3af;
-        --pagination-color: #a1a1aa;
-        --border-color: #3f3f46;
-        --code-bg: #1e1e22;
-        --link-color: #93c5fd;
-    }
-}
-
 body {
     font-family: "Inter", Arial, Helvetica, sans-serif;
     color: var(--text-color);
@@ -435,6 +419,59 @@ code.highlighter-rouge {
     /* Screenshot putih tidak terlalu menyilaukan */
     .post-content img        { filter: brightness(0.88); }
     .post-content img:hover  { filter: none; }
+
+    ::selection { background: #1d4ed8; color: #ffffff; }
+}
+
+/* =========================================
+    TEMA GELAP + TOMBOL GANTI TEMA
+    Tempel di PALING BAWAH file CSS Anda
+   ========================================= */
+:root { color-scheme: light; }
+
+.theme-toggle {
+    float: right;
+    padding: 8px 10px;
+    font-size: 18px;
+    line-height: 1;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.theme-toggle::after { content: "🌙"; }
+:root[data-theme="dark"] .theme-toggle::after { content: "☀️"; }
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #121212;
+    --text-color: #e4e4e7;
+    --heading-color: #ffffff;
+    --title-color: #f4f4f5;
+    --text-muted: #d4d4d8;
+    --text-subtle: #b4b4bd;
+    --date-secondary: #9ca3af;
+    --pagination-color: #a1a1aa;
+    --border-color: #52525b;
+    --code-bg: #1c1f26;
+    --link-color: #93c5fd;
+
+    div.highlighter-rouge { border: 1px solid var(--border-color); }
+    code.highlighter-rouge { color: #9ae6b4; }
+
+    .highlight .c, .highlight .c1, .highlight .cm { color: #8b949e; }
+    .highlight .k, .highlight .kd, .highlight .o  { color: #ff7b72; }
+    .highlight .s, .highlight .s1, .highlight .s2 { color: #a5d6ff; }
+    .highlight .nb, .highlight .nf                { color: #d2a8ff; }
+    .highlight .m, .highlight .mi                 { color: #79c0ff; }
+    .highlight .nv                                { color: #ffa657; }
+
+    .post-content a:visited { color: #c4b5fd; }
+    .post-content a:hover   { color: #dbeafe; }
+
+    .post-content img       { filter: brightness(0.88); }
+    .post-content img:hover { filter: none; }
 
     ::selection { background: #1d4ed8; color: #ffffff; }
 }
