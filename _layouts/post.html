@@ -4,14 +4,14 @@ layout: default
 {% assign words = content | strip_html | number_of_words %}
 <article>
   <div class="post-meta">
-    <span>Dipublikasikan {% include tanggal.html date=page.date %}</span>
-    <span>{{ words | divided_by: 200 | plus: 1 }} menit baca</span>
+    <span>Published {% include tanggal.html date=page.date %}</span>
+    <span>{{ words | divided_by: 200 | plus: 1 }} minutes read</span>
   </div>
   <h1 class="post-title">{{ page.title }}</h1>
+  <div><p>{% for name in page.tags %}{% include tag.html name=name %}{% endfor %}</p></div>
   <div class="post-content">
     {{ content }}
   </div>
-  <p>{% for name in page.tags %}{% include tag.html name=name %}{% endfor %}</p>
 </article>
 
 
