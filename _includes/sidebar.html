@@ -1,8 +1,7 @@
 <aside>
   <section class="widget">
     <h2>Search</h2>
-    <input id="cari" type="search" placeholder="Search a title..." aria-label="Search a title...">
-    <br>
+    <input id="cari" type="search" placeholder="Type a post title" aria-label="Search post titles">
     <ul id="hasil">
       {% for post in site.posts %}<li hidden><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}
     </ul>
@@ -11,27 +10,27 @@
   <section class="widget">
     <h2>About Me</h2>
     <strong>{{ site.owner }}</strong>
-    <p>{{ site.about | default: "A CyberSecurity Student that interested in CTF, Linux, and Programming." }}</p>
+    <p>{{ site.about | default: "These articles summarize several sources to answer the problem each one discusses." }}</p>
     <a href="{{ '/halaman-pertama' | relative_url }}">View full profile</a>
   </section>
 
   <section class="widget">
-    <h2>Latest Posts</h2>
+    <h2>Recent Posts</h2>
     <ul>
       {% for post in site.posts limit: 5 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><small>{% include tanggal.html date=post.date %}</small></li>{% endfor %}
     </ul>
   </section>
 
   <section class="widget">
-    <h2>Tags</h2>
+    <h2>Categories</h2>
     <ul>
       {% for t in site.tags %}{% assign nama_tag = t[0] %}<li>{% include tag.html name=nama_tag %} ({{ t[1].size }})</li>{% endfor %}
     </ul>
   </section>
 
   <section class="widget">
-    <h2>Archive Posts</h2>
-    {% assign bulan = "January, February, March, April, May, June, July, August, September, October, November, December" | split: "," %}
+    <h2>Blog Archive</h2>
+    {% assign bulan = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," %}
     {% assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
     {% for g in groups %}
       {% assign tgl = g.items.first.date %}

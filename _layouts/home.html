@@ -12,13 +12,13 @@ layout: default
     {% assign thumb = parts[1] | split: '"' | first %}
   {% endif %}
   <article class="card post-item">
-    <div class="post-date">Dipublikasikan {% include tanggal.html date=post.date %}</div>
+    <div class="post-date">Published {% include tanggal.html date=post.date %}</div>
     <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
     {% if post.tags.size > 0 %}<div class="post-tags">Tags: {% for name in post.tags %}{% include tag.html name=name %}{% endfor %}</div>{% endif %}
     {% if thumb %}<img class="thumb" src="{{ thumb }}" alt="" loading="lazy">{% endif %}
     <p class="post-excerpt">{{ post.content | strip_html | truncatewords: 45 }}</p>
     <div class="read-more">
-      <a href="{{ post.url | relative_url }}">Baca Selengkapnya</a>
+      <a href="{{ post.url | relative_url }}">Read more</a>
     </div>
   </article>
 {% endfor %}

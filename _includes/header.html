@@ -1,7 +1,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | default: "Infoin Yuk!" }}<span class="cursor" aria-hidden="true"></span></a>
-    <p class="site-subtitle">{{ site.description | default: "Blog Keilmuan dan Teknologi!" }}</p>
+    <p class="site-subtitle">{{ site.description | default: "A Science and Technology Blog" }}</p>
   </div>
 </header>
 
@@ -10,7 +10,7 @@
     {% include links.html %}
     {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
     {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
-    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark or light mode"></button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light or dark mode"></button>
   </div>
 </nav>
 
