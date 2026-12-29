@@ -24,7 +24,7 @@
   <section class="widget">
     <h2>Kategori</h2>
     <ul>
-      {% for t in site.tags %}<li>{% include tag.html name=t[0] %}({{ t[1].size }})</li>{% endfor %}
+      {% for t in site.tags %}{% assign nama_tag = t[0] %}<li>{% include tag.html name=nama_tag %} ({{ t[1].size }})</li>{% endfor %}
     </ul>
   </section>
 
