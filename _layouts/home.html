@@ -16,7 +16,7 @@ layout: default
     <h2 class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
     {% if post.tags.size > 0 %}<div class="post-tags">Tags: {% for name in post.tags %}{% include tag.html name=name %}{% endfor %}</div>{% endif %}
     {% if thumb %}<img class="thumb" src="{{ thumb }}" alt="" loading="lazy">{% endif %}
-    <p class="post-excerpt">{{ post.content | strip_html | truncatewords: 45 }}</p>
+    <p class="post-excerpt">{{ post.content | strip_html | truncatewords: 54 }}</p>
     <div class="read-more">
     </div>
   </article>
