@@ -1,12 +1,17 @@
-<header class="site-header">
-  {% assign owner_first_name = site.owner | split: " " %}
-  <a class="site-title" href="{{ '/' | relative_url }}"><span class="user">{{ owner_first_name[0] | downcase }}@kampus</span>:<span class="path">~</span>$<span class="cursor" aria-hidden="true"></span></a>
-  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti mode terang atau gelap"></button>
-  {% if site.description %}<p class="site-subtitle">{{ site.description }}</p>{% endif %}
+<header class="topbar">
+  <div class="wrap">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | default: "Infoin Yuk!" }}<span class="cursor" aria-hidden="true"></span></a>
+    <p class="site-subtitle">{{ site.description | default: "Blog Keilmuan dan Teknologi!" }}</p>
+  </div>
 </header>
 
 <nav class="nav-container">
-  {% include links.html %}
+  <div class="wrap">
+    {% include links.html %}
+    {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+    {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>{% endif %}
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti mode terang atau gelap"></button>
+  </div>
 </nav>
 
 <script>

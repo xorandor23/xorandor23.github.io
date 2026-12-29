@@ -1,0 +1,52 @@
+<aside>
+  <section class="widget">
+    <h2>Cari apa?</h2>
+    <input id="cari" type="search" placeholder="Ketik judul tulisan" aria-label="Cari judul tulisan">
+    <ul id="hasil">
+      {% for post in site.posts %}<li hidden><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h2>Mengenai Saya</h2>
+    <strong>{{ site.owner }}</strong>
+    <p>{{ site.about | default: "Artikel ini berisi rangkuman dari beberapa situs, untuk menjawab suatu permasalahan yang dibahas." }}</p>
+    <a href="{{ '/halaman-pertama' | relative_url }}">Lihat profil lengkap</a>
+  </section>
+
+  <section class="widget">
+    <h2>Postingan Terbaru</h2>
+    <ul>
+      {% for post in site.posts limit: 5 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><small>{% include tanggal.html date=post.date %}</small></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h2>Kategori</h2>
+    <ul>
+      {% for t in site.tags %}<li>{% include tag.html name=t[0] %}({{ t[1].size }})</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h2>Arsip Blog</h2>
+    {% assign bulan = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," %}
+    {% assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+    {% for g in groups %}
+      {% assign tgl = g.items.first.date %}
+      {% assign i = tgl | date: "%m" | plus: 0 | minus: 1 %}
+      <details>
+        <summary>{{ bulan[i] }} {{ tgl | date: "%Y" }} ({{ g.items.size }})</summary>
+        <ul>{% for post in g.items %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}</ul>
+      </details>
+    {% endfor %}
+  </section>
+</aside>
+<script>
+  document.getElementById('cari').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    document.querySelectorAll('#hasil li').forEach(function (li) {
+      li.hidden = !q || li.textContent.toLowerCase().indexOf(q) < 0;
+    });
+  });
+</script>

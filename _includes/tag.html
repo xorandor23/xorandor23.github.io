@@ -1,0 +1,1 @@
+{% assign tag_page = site.pages | where: "tag", include.name | first %}{% if tag_page %}<a class="label" href="{{ tag_page.url | relative_url }}">{{ include.name }}</a>{% else %}<span class="label">{{ include.name }}</span>{% endif %}

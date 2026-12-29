@@ -1,0 +1,1 @@
+{% assign bulan_pendek = "Jan,Feb,Mar,Apr,Mei,Jun,Jul,Agu,Sep,Okt,Nov,Des" | split: "," %}{% assign i = include.date | date: "%m" | plus: 0 | minus: 1 %}{{ include.date | date: "%-d" }} {{ bulan_pendek[i] }} {{ include.date | date: "%Y" }}

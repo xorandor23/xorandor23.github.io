@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'id' }}">
 {% include head.html %}
 
 <body>
-  <div class="container">
-    {% include header.html %}
-    <section id="main_content">
-      {{ content }}
-    </section>
-
-  {% if paginator.total_pages > 1 %}
+  {% include header.html %}
+  <div class="layout">
+    <main id="main_content">
+      {% if page.layout == 'home' %}{{ content }}{% else %}<div class="card">{{ content }}</div>{% endif %}
+      {% if paginator.total_pages > 1 %}
   <div class="pagination">
     {% if paginator.previous_page == 1 %}
     <a href="{{ '/' | prepend: site.baseurl | replace: '//', '/' }}">&lt;&lt;</a>
@@ -30,12 +28,10 @@
     {% endif %}
   </div>
   {% endif %}
-  {% include footer.html %}
+    </main>
+    {% include sidebar.html %}
   </div>
-
-  {% if site.google_analytics %}
-    {% include analytics.html %}
-  {% endif %}
+  {% include footer.html %}
+  {% if site.google_analytics %}{% include analytics.html %}{% endif %}
 </body>
-
 </html>
