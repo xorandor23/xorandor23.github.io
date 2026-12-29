@@ -1,26 +1,12 @@
-<!-- 
-<header>
-  <div>
-    <a href="{{ "/" | prepend: site.baseurl | replace: '//', '/' }}">
-    {% assign owner_first_name = site.owner | split: " " %}
-    <h1>{{ owner_first_name[0] | downcase }}@kampus:~$</h1>
-    </a>
-    <div class="header-links">
-      {% include links.html %}
-    </div>
-  </div>
-</header>
--->
-
-<header>
-    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti mode terang atau gelap"></button>
-    {% assign owner_first_name = site.owner | split: " " %}
-    <h1 class="site-title">{{ owner_first_name[0] | downcase }}</h1>
-    <div class="site-subtitle">{{ site.description }}</div>
+<header class="site-header">
+  {% assign owner_first_name = site.owner | split: " " %}
+  <a class="site-title" href="{{ '/' | relative_url }}"><span class="user">{{ owner_first_name[0] | downcase }}@kampus</span>:<span class="path">~</span>$<span class="cursor" aria-hidden="true"></span></a>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti mode terang atau gelap"></button>
+  {% if site.description %}<p class="site-subtitle">{{ site.description }}</p>{% endif %}
 </header>
 
 <nav class="nav-container">
-    {% include links.html %}
+  {% include links.html %}
 </nav>
 
 <script>

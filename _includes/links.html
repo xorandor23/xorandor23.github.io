@@ -1,6 +1,6 @@
-<a href="{{ "/" | prepend: site.baseurl | replace: '//', '/' }}">#home</a>
-<a href="{{ "/tags/blog" | prepend: site.baseurl | replace: '//', '/' }}">#blog</a>
-<a href="{{ "/archive" | prepend: site.baseurl | replace: '//', '/' }}">#archives</a>
-<a href="{{ "/tags/ctf" | prepend: site.baseurl | replace: '//', '/' }}">#ctf</a>
-<a href="{{ "/halaman-pertama" | prepend: site.baseurl | replace: '//', '/' }}">#about_me</a>
-<a href="{{ "/tags/cv" | prepend: site.baseurl | replace: '//', '/' }}">#cv</a>
+<a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>./home</a>
+<a href="{{ '/tags/blog' | relative_url }}"{% if page.url contains '/tags/blog' %} aria-current="page"{% endif %}>./blog</a>
+<a href="{{ '/archive' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>./archives</a>
+<a href="{{ '/tags/ctf' | relative_url }}"{% if page.url contains '/tags/ctf' %} aria-current="page"{% endif %}>./ctf</a>
+<a href="{{ '/halaman-pertama' | relative_url }}"{% if page.url contains '/halaman-pertama' %} aria-current="page"{% endif %}>./about_me</a>
+<a href="{{ '/tags/cv' | relative_url }}"{% if page.url contains '/tags/cv' %} aria-current="page"{% endif %}>./cv</a>

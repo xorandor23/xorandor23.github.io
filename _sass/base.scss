@@ -1,433 +1,128 @@
-/* =========================================
-1. GLOBAL & TYPOGRAPHY
-   ========================================= */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
+/* ===== Tokens ===== */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #1a1a1a;
-    --heading-color: #000000;
-    --title-color: #111111;
-    --text-muted: #222222;
-    --text-subtle: #333333;
-    --date-secondary: #444444;
-    --pagination-color: #555555;
-    --border-color: #888888;
-    --code-bg: #f5f5f5;
-    --link-color: #1a1a1a;
+  color-scheme: light;
+  --bg-color: #fbfcfd;
+  --text-color: #222a35;
+  --heading-color: #0f1620;
+  --text-muted: #5b6675;
+  --border-color: #d5dbe3;
+  --code-bg: #f0f3f7;
+  --link-color: #1656b8;
+  --visited-color: #6b3fa0;
+  --prompt-color: #167a45;
+  --read: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-color: #1a1f27;
+  --text-color: #d9dee7;
+  --heading-color: #f3f5f8;
+  --text-muted: #9aa5b5;
+  --border-color: #3a4452;
+  --code-bg: #12161d;
+  --link-color: #8cbcff;
+  --visited-color: #c3b0f5;
+  --prompt-color: #7fd39a;
 }
 
+/* ===== Base ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    color: var(--text-color);
-    background: var(--bg-color);
-    margin: 0;
-    padding: 0;
-    line-height: 1.5;
+  margin: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--read);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-optical-sizing: auto;
 }
+.container { max-width: 43rem; margin: 3rem auto; padding: 0 1.25rem; }
+a { color: var(--link-color); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+::selection { background: var(--link-color); color: var(--bg-color); }
+h1, h2, h3, h4 { color: var(--heading-color); line-height: 1.3; font-weight: 700; }
 
-.container {
-    max-width: 800px;
-    margin: 50px auto;
-    padding: 0 25px;
-}
+/* ===== Terminal header and nav ===== */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; font-family: var(--mono); }
+.site-title { font-size: clamp(1.25rem, 5vw, 1.75rem); font-weight: 700; color: var(--heading-color); text-decoration: none; }
+.site-title .user { color: var(--prompt-color); }
+.site-title .path { color: var(--link-color); }
+.cursor { display: inline-block; width: .55em; height: 1.1em; margin-left: .35em; vertical-align: text-bottom; background: var(--heading-color); animation: blink 1.1s steps(1) 4; }
+@keyframes blink { 50% { opacity: 0; } }
+.site-subtitle { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--text-muted); }
+.site-subtitle::before { content: "# "; }
+.theme-toggle { font: inherit; font-size: .75rem; color: var(--text-muted); background: none; border: 1px solid var(--border-color); border-radius: 4px; padding: .25rem .7rem; cursor: pointer; }
+.theme-toggle::after { content: "dark mode"; }
+:root[data-theme="dark"] .theme-toggle::after { content: "light mode"; }
+.nav-container { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: 1.5rem 0 3rem; padding: .6rem 0; border-top: 1px dashed var(--border-color); border-bottom: 1px dashed var(--border-color); font-family: var(--mono); font-size: .85rem; }
+.nav-container a { color: var(--text-muted); text-decoration: none; }
+.nav-container a:hover, .nav-container a[aria-current] { color: var(--prompt-color); text-decoration: underline; }
 
-/* =========================================
-2. HEADER & BRANDING
-   ========================================= */
-header {
-    margin-bottom: 20px;
-}
+/* ===== Post list ===== */
+.post-item { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color); }
+.post-title { margin: 0 0 .5rem; font-size: 1.5rem; }
+.post-title a { color: var(--heading-color); text-decoration: none; }
+.post-title a:hover { color: var(--link-color); text-decoration: underline; }
+.post-excerpt { margin: .25rem 0 .75rem; }
+.bold-text { font-weight: 700; }
+.post-meta, .post-date, .post-date-2 { font-family: var(--mono); font-size: .8rem; color: var(--text-muted); }
+.post-date { margin-bottom: 1.5rem; }
 
-h1.site-title {
-    font-size: 2.5rem;
-    font-weight: 400;
-    margin: 0;
-    line-height: 1.2;
-    color: var(--heading-color);
-}
+/* ===== Article ===== */
+h1.post-title { font-size: clamp(1.75rem, 6vw, 2.4rem); }
+.post-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-bottom: 2.5rem; }
+.post-content p { margin: 0 0 1.3em; }
+.post-content a { overflow-wrap: anywhere; }
+.post-content a:visited { color: var(--visited-color); }
+.post-content li { margin-bottom: .5em; }
+.post-content li > p { margin: 0 0 .5em; }
+.post-content :is(h1, h2, h3, h4) { margin: 2em 0 .5em; }
+.post-content :is(h1, h2) { font-size: 1.5rem; }
+.post-content h3 { font-size: 1.25rem; }
+.post-content h4 { font-size: 1.1rem; }
+/* Markdown markers; headings with a class (post lists, about title) are skipped */
+.post-content :is(h1, h2, h3, h4):not([class])::before { font-family: var(--mono); font-weight: 400; color: var(--prompt-color); margin-right: .5em; }
+.post-content h1:not([class])::before { content: "#"; }
+.post-content h2:not([class])::before { content: "##"; }
+.post-content h3:not([class])::before { content: "###"; }
+.post-content h4:not([class])::before { content: "####"; }
+.post-content blockquote { margin: 1.5em 0; padding-left: 1.1rem; border-left: 3px solid var(--prompt-color); color: var(--text-muted); font-style: italic; }
+.post-content table { display: block; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
+.post-content :is(th, td) { border: 1px solid var(--border-color); padding: .4rem .7rem; }
+.post-body img, .post-content img { display: block; box-sizing: border-box; max-width: 100%; height: auto; margin: 1.75rem auto; border: 1px solid var(--border-color); border-radius: 6px; }
+:root[data-theme="dark"] .post-content img { filter: brightness(.9); }
+:root[data-theme="dark"] .post-content img:hover { filter: none; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
 
-.site-subtitle {
-    font-size: 18px;
-    color: var(--text-subtle);
-    margin: 5px 0 25px 0;
-}
+/* ===== Code ===== */
+code, pre, kbd { font-family: var(--mono); font-variant-ligatures: none; }
+code { font-size: .85em; }
+code.highlighter-rouge { background: var(--code-bg); border: 1px solid var(--border-color); border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere; }
+pre { margin: 1.5rem 0; padding: 1rem; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--border-color); border-radius: 6px; font-size: .85rem; line-height: 1.55; }
+pre code { font-size: inherit; }
+figure.highlight { margin: 0; }
+.highlight table td { border: 0; padding: 0 .5rem; }
 
-/* =========================================
-3. NAVIGATION
-   ========================================= */
-.nav-container {
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    padding: 15px 0;
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.nav-container a {
-    color: var(--text-subtle);
-    margin: 0 15px;
-    font-size: 18px;
-}
-
-/* =========================================
-4. POST LIST (HOMEPAGE) & TITLES
-   ========================================= */
-.post-item {
-    margin-bottom: 50px;
-}
-
-.post-title {
-    font-size: 26px; /* Mengambil ukuran yang sedikit lebih besar agar jelas */
-    font-weight: 400;
-    margin: 0 0 10px 0;
-    color: var(--title-color);
-}
-
-.post-title a {
-    text-decoration: underline;
-    color: var(--link-color);
-}
-
-.post-excerpt {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 15px;
-    text-align: justify;
-}
-
-.bold-text {
-    font-weight: 700;
-}
-
-.post-date {
-    font-size: 17px;
-    color: var(--text-muted);
-    margin-bottom: 35px;
-}
-
-.post-date-2 {
-    text-align: right; /* Tanggal rata kanan */
-    font-size: 16px;
-    color: var(--date-secondary);
-    margin-top: 5px;
-}
-
-/* =========================================
-5. SINGLE POST CONTENT
-   ========================================= */
-.post-content {
-    font-size: 1.1rem;
-    color: var(--text-color);
-}
-
-.post-content p {
-    margin-bottom: 25px;
-    text-align: justify;
-    font-size: 1.1rem
-}
-
-.post-content h1 {
-    font-size: 1.7rem;
-    font-weight: 400;
-    color: var(--heading-color);
-}
-
-.post-content a {
-    color: var(--link-color);
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    max-width: 100%;
-}
-
-.post-content h2 {
-    font-size: 29px;
-    font-weight: 400;
-    margin: 45px 0 20px 0;
-    color: var(--heading-color);
-}
-
-.post-content h3 {
-    font-size: 26px;
-    font-weight: 400;
-    margin: 45px 0 20px 0;
-    color: var(--heading-color);
-}
-
-.post-content h4 {
-    font-size: 23px;
-    font-weight: 400;
-    margin: 45px 0 20px 0;
-    color: var(--heading-color);
-}
-
-/* =========================================
-6. PAGINATION
-   ========================================= */
-.pagination {
-    text-align: center;
-    margin: 60px 0 30px 0;
-    font-size: 18px;
-    color: var(--pagination-color);
-}
-
-.pagination a {
-    text-decoration: none;
-    color: var(--text-subtle);
-    margin: 0 8px;
-}
-
-.pagination span {
-    margin: 0 8px;
-    text-decoration: underline;
-}
-
-/* =========================================
-7. ARCHIVE LIST STYLE
-   ========================================= */
-ul.archive-list {
-    list-style-type: disc;
-    padding-left: 20px;
-    margin: 0;
-}
-
-li.archive-item {
-    margin-bottom: 15px;
-    padding-left: 10px;
-    font-size: 20px;
-    line-height: 1.5;
-}
-
-.item-content {
-    display: inline-flex;
-    align-items: baseline;
-}
-
-.archive-date {
-    width: 130px;          /* Lebar tetap agar judul di kanan lurus rata */
-    flex-shrink: 0;        /* Mencegah tanggal menyusut */
-    color: var(--text-color);
-}
-
-.archive-title {
-    text-decoration: underline;
-    color: var(--link-color);
-    cursor: pointer;
-}
-
-.archive-title:hover {
-    color: var(--heading-color);
-    font-weight: 500;
-}
-
-/* =========================================
-8. ABOUT ME SECTION
-   ========================================= */
-.about-me-title {
-    text-align: center;
-    font-size: 38px;
-    font-weight: 400;
-    margin-bottom: 30px;
-    color: var(--title-color);
-}
-
-.post-body img, .post-content img {
-    max-width: 100%;  /* Gambar tidak akan pernah lebih lebar dari kontainernya */
-    height: auto;     /* Menjaga proporsi (aspect ratio) gambar agar tidak gepeng */
-    display: block;   /* Menjadikan gambar elemen blok agar mudah diatur posisinya */
-    margin: 25px auto; /* (Opsional) Memberi jarak atas-bawah dan membuat gambar rata tengah */
-}
-
-/* =========================================
-9. FOOTER
-   ========================================= */
-footer {
-    border-top: 1px solid var(--border-color);
-    padding-top: 20px;
-    text-align: center;
-    font-size: 16px;
-    color: var(--text-subtle);
-    margin-bottom: 40px;
-}
-
-code.highlighter-rouge {
-    background: var(--code-bg);    /* Memberi warna background kode */
-}
-
-/* Container utama untuk code block di Jekyll */
-div.highlighter-rouge, .highlight {
-    background: var(--code-bg);    /* Memberi warna background kode */
-    border-radius: 6px;            /* Sudut membulat */
-    padding: 7px;                  /* Jarak teks ke pinggir kotak */
-
-    /* KUNCI AGAR TIDAK OVERSIZE: */
-    max-width: 100%;               /* Lebar maksimal mengikuti layar */
-    overflow-x: auto;              /* Memunculkan scrollbar jika teks kepanjangan */
-    display: block;                /* Memastikan elemen bersifat blok */
-}
-
-/* Mengatur font kode agar rapi */
-pre, code {
-    font-family: "Menlo", "Consolas", "Monaco", monospace;
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* =========================================
-10. RESPONSIVE (PONSEL)
-    Tempel di PALING BAWAH file CSS Anda
-   ========================================= */
-
-/* Mencegah browser ponsel memperbesar teks sendiri */
-html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
+/* ===== Archive, post nav, pagination, footer ===== */
+.tag-title { font-family: var(--mono); font-size: 1.6rem; }
+ul.archive-list { list-style: none; margin: 0; padding: 0; }
+li.archive-item { margin-bottom: .75rem; }
+.item-content { display: flex; align-items: baseline; gap: 1.25rem; }
+.archive-date { flex-shrink: 0; min-width: 7.5rem; font-family: var(--mono); font-size: .8rem; color: var(--text-muted); }
+.about-me-title { text-align: center; font-size: 2rem; }
+.post-nav { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color); font-family: var(--mono); font-size: .8rem; }
+.post-nav .next { margin-left: auto; text-align: right; }
+.pagination { margin: 3rem 0 2rem; text-align: center; font-family: var(--mono); font-size: .9rem; }
+.pagination a, .pagination span { display: inline-block; margin: 0 .5rem; text-decoration: none; }
+.pagination .current { color: var(--prompt-color); font-weight: 700; text-decoration: underline; }
+footer { margin: 4rem 0 1rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-color); font-family: var(--mono); font-size: .75rem; color: var(--text-muted); text-align: center; }
 
 @media (max-width: 600px) {
-    .container {
-        margin: 24px auto;
-        padding: 0 18px;
-    }
-
-    /* Header dan navigasi */
-    h1.site-title { font-size: 1.75rem; }
-    .site-subtitle { font-size: 15px; margin-bottom: 18px; }
-    .nav-container { padding: 10px 0; margin-bottom: 30px; }
-    .nav-container a { font-size: 15px; margin: 0 8px; }
-
-    /* Daftar post */
-    .post-item { margin-bottom: 36px; }
-    .post-title { font-size: 21px; line-height: 1.35; }
-    .post-excerpt { font-size: 1rem; text-align: left; }
-    .post-date { font-size: 14px; margin-bottom: 24px; }
-    .post-date-2 { font-size: 14px; }
-
-    /* Isi artikel */
-    .post-content,
-    .post-content p { font-size: 1rem; }
-    .post-content p { margin-bottom: 20px; text-align: left; }
-    .post-content h1 { font-size: 1.45rem; line-height: 1.3; }
-    .post-content h2 { font-size: 22px; line-height: 1.3; margin: 32px 0 14px; }
-    .post-content h3 { font-size: 20px; line-height: 1.3; margin: 28px 0 12px; }
-    .post-content h4 { font-size: 18px; line-height: 1.3; margin: 24px 0 10px; }
-
-    /* Arsip: tanggal pindah ke atas judul */
-    li.archive-item { font-size: 16px; padding-left: 4px; }
-    .item-content { flex-direction: column; }
-    .archive-date { width: auto; font-size: 14px; color: var(--date-secondary); }
-
-    /* About, pagination, footer, kode */
-    .about-me-title { font-size: 28px; margin-bottom: 20px; }
-    .pagination { font-size: 16px; margin: 40px 0 24px; }
-    footer { font-size: 14px; }
-    pre, code { font-size: 13px; }
+  body { font-size: 1.0625rem; }
+  .container { margin: 1.5rem auto; padding: 0 1.1rem; }
+  .item-content { flex-direction: column; gap: 0; }
+  pre { font-size: .8rem; }
 }
-
-/* =========================================
-11. PERBAIKAN TAMPILAN ARTIKEL
-    Tempel di PALING BAWAH file CSS Anda
-   ========================================= */
-
-/* Rata kiri dan jarak baris lebih lega */
-.post-content { line-height: 1.7; }
-.post-content p { text-align: left; }
-
-/* Judul artikel lebih menonjol (judul berlink di homepage tidak berubah) */
-.post-title:not(:has(a)) {
-    font-size: clamp(1.5rem, 5vw, 2.1rem);
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-/* Jarak daftar yang konsisten */
-.post-content li { margin-bottom: 10px; }
-.post-content li > p { margin: 0 0 10px; }
-
-/* Kode inline lebih terbaca */
-code.highlighter-rouge {
-    font-size: 0.9em;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(127, 127, 127, 0.2);
-}
-
-/* Bingkai halus untuk screenshot */
-.post-body img,
-.post-content img {
-    box-sizing: border-box;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-}
-
-/* Navigasi: garis bawah hanya saat disorot */
-.nav-container a { text-decoration: none; }
-.nav-container a:hover,
-.nav-container a:focus-visible {
-    color: var(--heading-color);
-    text-decoration: underline;
-}
-
-.post-content :is(h1, h2, h3, h4) {
-    font-weight: 600;
-    line-height: 1.3;
-    margin: 1.6em 0 0.4em;
-}
-
-.post-content :is(h1, h2, h3, h4) + p {
-    margin-top: 0;
-}
-
-/* =========================================
-    TEMA GELAP + TOMBOL GANTI TEMA
-    Tempel di PALING BAWAH file CSS Anda
-   ========================================= */
-:root { color-scheme: light; }
-
-.theme-toggle {
-    float: right;
-    padding: 8px 10px;
-    font-size: 18px;
-    line-height: 1;
-    background: none;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.theme-toggle::after { content: "🌙"; }
-:root[data-theme="dark"] .theme-toggle::after { content: "☀️"; }
-
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg-color: hsl(210.6666666667, 4.0467625899%, 17.5%);
-    --text-color: #e4e4e7;
-    --heading-color: #ffffff;
-    --title-color: #f4f4f5;
-    --text-muted: #d4d4d8;
-    --text-subtle: #b4b4bd;
-    --date-secondary: #9ca3af;
-    --pagination-color: #a1a1aa;
-    --border-color: #52525b;
-    --code-bg: #1c1f26;
-    --link-color: #93c5fd;
-
-    div.highlighter-rouge { border: 1px solid var(--border-color); }
-    code.highlighter-rouge { color: #9ae6b4; }
-
-    .highlight .c, .highlight .c1, .highlight .cm { color: #8b949e; }
-    .highlight .k, .highlight .kd, .highlight .o  { color: #ff7b72; }
-    .highlight .s, .highlight .s1, .highlight .s2 { color: #a5d6ff; }
-    .highlight .nb, .highlight .nf                { color: #d2a8ff; }
-    .highlight .m, .highlight .mi                 { color: #79c0ff; }
-    .highlight .nv                                { color: #ffa657; }
-
-    .post-content a:visited { color: #c4b5fd; }
-    .post-content a:hover   { color: #dbeafe; }
-
-    .post-content img       { filter: brightness(0.88); }
-    .post-content img:hover { filter: none; }
-
-    ::selection { background: #1d4ed8; color: #ffffff; }
-}
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
