@@ -30,7 +30,7 @@
   </section>
 
   <section class="widget">
-    <h2>Arsip Blog</h2>
+    <h2>Archive Posts</h2>
     {% assign bulan = "January, February, March, April, May, June, July, August, September, October, November, December" | split: "," %}
     {% assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
     {% for g in groups %}
