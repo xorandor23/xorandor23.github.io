@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+<script type="module">
+  import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
+
+  // Images in posts and pages. Images that link to another web page stay normal links.
+  const images = Array.from(document.querySelectorAll('.post-content img, .post-body img')).filter(function (img) {
+    const link = img.closest('a');
+    return !link || /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(link.href);
+  });
+
+  const lightbox = new PhotoSwipeLightbox({
+    pswpModule: () => import('https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js'),
+    wheelToZoom: true,
+    bgOpacity: 0.92,
+    padding: { top: 40, bottom: 40, left: 16, right: 16 }
+  });
+  lightbox.init();
+
+  function open(index) {
+    lightbox.loadAndOpen(index, images.map(function (img) {
+      return { src: img.currentSrc || img.src, width: img.naturalWidth || 1600, height: img.naturalHeight || 900, alt: img.alt };
+    }));
+  }
+
+  images.forEach(function (img, index) {
+    img.style.cursor = 'zoom-in';
+    img.tabIndex = 0;
+    img.addEventListener('click', function (e) { e.preventDefault(); open(index); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(index); } });
+  });
+</script>
