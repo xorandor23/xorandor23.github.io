@@ -1,5 +1,5 @@
 ---
-title: Android APK Reverse Engineering with AndroGoat 
+title: Android Reverse Engineering with AndroGoat 
 published: true
 tags: college-task
 ---
