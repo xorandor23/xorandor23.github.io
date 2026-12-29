@@ -5,6 +5,7 @@ layout: default
 <article>
   <div class="post-meta">
     <span>Published {% include tanggal.html date=page.date %}</span>
+    <span>•</span>
     <span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
   </div>
   <h1 class="post-title">{{ page.title }}</h1>
